@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>EduTech | Manual de finalização</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#17243b;font:16px/1.65 system-ui,sans-serif}header{background:#12366f;color:white;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header b{font-size:26px}header b span{color:#ff9a4b}header small{display:block;color:#dce7fb}button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;background:#1a4db3;color:white}button:focus-visible,a:focus-visible{outline:3px solid #ff9a4b;outline-offset:3px}.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;padding:28px}aside{position:sticky;top:12px;align-self:start;max-height:95vh;overflow:auto;background:white;border:1px solid #dce4f0;border-radius:14px;padding:16px}aside button{display:flex;text-align:left;width:100%;gap:10px;background:white;color:#344563;margin:3px 0;padding:9px;font-size:14px}aside button span{color:#72839c;font-weight:bold}aside button.active{background:#e7efff;color:#16429b}aside button.done span{color:#16804c}progress{width:100%;accent-color:#1a4db3}main{min-width:0}section{background:white;border:1px solid #dce4f0;border-radius:16px;padding:clamp(18px,4vw,42px)}h2{font-size:clamp(25px,4vw,38px);line-height:1.2;color:#12366f;margin:10px 0 24px}h3{color:#12366f;margin-top:28px}.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:bold;color:#64748b}.code{border-radius:10px;overflow:hidden;background:#142238;color:#e6edf7;margin:18px 0}.code>div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#22344f;padding:10px 14px;font-size:13px}.copy{background:#3b5275;padding:6px 10px;font-size:12px;white-space:nowrap}pre{margin:0;padding:18px;overflow:auto;font:14px/1.6 ui-monospace,Consolas,monospace;tab-size:4}.check,.simulation{background:#f0f5ff;border:1px solid #d4e2fa;border-radius:10px;padding:18px;margin:24px 0}.check h3{margin:0 0 12px}.check label{display:flex;gap:10px;align-items:flex-start;padding:7px 0}.check input{margin-top:6px;accent-color:#1a4db3;width:18px;height:18px;flex-shrink:0}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:30px}.actions button:first-child{background:#e8eef7;color:#12366f}.demofoot{display:flex;gap:20px;justify-content:center}.demofoot>div{display:flex;flex-direction:column;width:180px;height:230px;border:1px solid #c4d1e5;border-radius:8px;overflow:hidden;text-align:center}.demofoot i{background:#1a4db3;color:white;font-style:normal;padding:8px}.demofoot span{padding:18px}.simulation select{max-width:100%;padding:6px;border:1px solid #b9c8df;border-radius:6px}.simulation pre{white-space:pre-wrap;overflow-wrap:anywhere}#previewResult{background:white;text-align:center;padding:18px;margin-top:12px;border-radius:8px}#gridDemo{display:grid;gap:8px;margin-top:15px}#gridDemo div{background:white;border:1px solid #c5d5ef;padding:12px;border-radius:8px;font-size:13px}footer{text-align:center;padding:24px;color:#52647f}a{color:#1a4db3}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{font-size:12px}#notice{position:fixed;bottom:20px;right:20px;background:#12366f;color:white;padding:12px;border-radius:8px;display:none}@media(max-width:800px){.layout{display:block;padding:12px}aside{position:static;max-height:none;margin-bottom:14px}nav{display:grid;grid-template-columns:1fr 1fr}aside button{font-size:12px}section{padding:18px}pre{font-size:12px}}@media print{header,aside,.actions,.copy,.tools{display:none!important}.layout{display:block;padding:0}section[hidden]{display:block!important}section{border:0;break-before:page}.code{background:#eee;color:#111}.code>div{background:#ddd;color:#111}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+
+.learning{background:#f1f5fb;border-left:4px solid #1a4db3;padding:16px 20px;border-radius:8px;margin:18px 0}.learning p{margin:8px 0}.why{font-size:15px;color:#344563;margin-top:-8px}.reference>div{background:#48566a}.demofoot{flex-wrap:wrap}button:disabled{opacity:.45;cursor:not-allowed}pre{max-width:100%}
+</style></head><body><header><div><b>Edu<span>Tech</span></b><small>UC7 · Manual de finalização do projeto</small></div><div class="tools"><button onclick="window.print()">Imprimir manual</button><button id="export">Exportar progresso</button></div></header><div class="layout"><aside><strong>Seu percurso</strong><div aria-live="polite" id="progressText"></div><progress id="progress" max="11" value="0"></progress><nav><button data-go="0"><span>00</span>Preparação do ambiente</button><button data-go="1"><span>01</span>1 — Posicionamento do rodapé</button><button data-go="2"><span>02</span>2 — Dados dos cursos</button><button data-go="3"><span>03</span>3 — Página de detalhes</button><button data-go="4"><span>04</span>4 — JavaScript dos detalhes</button><button data-go="5"><span>05</span>5 — Estilização dos detalhes</button><button data-go="6"><span>06</span>6 — Contato no MySQL</button><button data-go="7"><span>07</span>7 — Verificação da sessão</button><button data-go="8"><span>08</span>8 — Logout</button><button data-go="9"><span>09</span>9 — Organização e responsividade</button><button data-go="10"><span>10</span>10 — Testes finais e versionamento</button></nav><p><small>Referências: <a href="https://github.com/rickjordan20/TechEduca" rel="noopener" target="_blank">TechEduca</a> · <a href="https://github.com/rickjordan20/ProjetoEduTech" rel="noopener" target="_blank">EduTech</a></small></p></aside><main><section data-step="0" hidden=""><div class="eyebrow">MANUAL DE FINALIZAÇÃO · 00/10</div><h2>Preparação do ambiente</h2><div class="learning"><strong>Prepare seu ambiente</strong><p>Antes de escrever código novo, confirme que o que você já construiu funciona. Assim, se aparecer um erro mais tarde, você saberá em qual alteração procurar.</p><p><b>Por onde começar:</b> Abra o VS Code na pasta que contém server.js. No terminal integrado, confira se está nessa pasta. Abra o Workbench, conecte-se ao MySQL e selecione o banco da EduTech.</p></div><p>Este manual continua o projeto EduTech após as correções do manual anterior. Não recrie o projeto: preserve seus arquivos, cores e nomes. Use o projeto TechEduca como referência.</p><p>Abra a pasta do projeto no VS Code, o MySQL Workbench e o Live Server. Confirme que o arquivo .env contém as configurações locais e não será publicado. Confira a conexão em db.js, a importação require("./db.js"), waitForConnections, resave, o await na consulta de cadastro, o ID formCadastro na tag form e o redirecionamento do login. A senha deve comportar o hash bcrypt.</p><div class="code"><div><b>MySQL — somente se ainda não corrigido</b><button class="copy">Copiar código</button></div><pre><code>ALTER TABLE tb_usuarios MODIFY COLUMN senha VARCHAR(150) NOT NULL;</code></pre></div><div class="code"><div><b>Terminal — na pasta do projeto</b><button class="copy">Copiar código</button></div><pre><code>npm install
+node server.js</code></pre></div><p>Use localhost tanto no Live Server (por exemplo http://localhost:5500) quanto na API (http://localhost:3000). Confira se a origem do Live Server está autorizada no CORS com credentials: true. Não misture localhost e 127.0.0.1 nos testes de sessão.</p><h3>Se o servidor não iniciar</h3><p>Leia a primeira mensagem de erro no terminal. Se aparecer Cannot find module, confira a importação local e as dependências. Se houver erro de conexão, confira as configurações do .env e se o MySQL está ligado. Não compartilhe suas senhas.</p><div class="code"><div><b>Importação local em server.js</b><button class="copy">Copiar código</button></div><pre><code>const db = require("./db.js");</code></pre></div><div class="code"><div><b>Dependências, se estiverem faltando</b><button class="copy">Copiar código</button></div><pre><code>npm install express cors mysql2 bcryptjs express-session dotenv</code></pre></div><div class="code"><div><b>Consulta de cadastro — confira o await</b><button class="copy">Copiar código</button></div><pre><code>const [rows] = await db.execute(
+    "SELECT id FROM tb_usuarios WHERE email=?",
+    [email]
+);</code></pre></div><div class="code"><div><b>Redirecionamento após login bem-sucedido</b><button class="copy">Copiar código</button></div><pre><code>window.location.href = "../PAGES/cursos.html";</code></pre></div><p>Em db.js, confira mysql.createPool e waitForConnections: true. Na configuração da sessão, confira resave: false e maxAge: 1000 * 60 * 60 (uma hora). Em cadastro.html, o id formCadastro deve estar na tag form, não na section. Faça um cadastro fictício e consulte o banco antes de avançar.</p><div class="check"><h3>Checkpoint — teste antes de avançar</h3><label><input type="checkbox"/> Servidor iniciado sem erros</label><label><input type="checkbox"/> Cadastro salva no MySQL</label><label><input type="checkbox"/> Login funciona e abre cursos.html</label></div><div class="actions"><button data-prev="">Anterior</button><button data-next="">Concluir e avançar</button></div></section><section data-step="1" hidden=""><div class="eyebrow">MANUAL DE FINALIZAÇÃO · 01/10</div><h2>1 — Posicionamento do rodapé</h2><div class="learning"><strong>Entenda o problema visual</strong><p>Imagine uma página de login com apenas dois campos. O navegador coloca o rodapé logo depois do formulário, mesmo que ainda sobre espaço na tela.</p><p><b>Por onde começar:</b> Abra CSS/style.css, procure body com Ctrl+F e compare as regras. Acrescente somente as propriedades novas; não crie outro body. Faça o mesmo com footer.</p></div><p>Quando uma página tem pouco conteúdo, o rodapé pode ficar no meio da tela. Na TechEduca, resolvemos isso com Flexbox no body e margem automática no footer, sem estilizar main.</p><h3>1.1 — CSS/style.css: localize o body</h3><div class="code reference"><div><b>Antes</b><button class="copy">Copiar referência</button></div><pre><code>body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin:0;
+    padding: 0;
+    color:black;
+    background-color: white;
+}</code></pre></div><div class="code"><div><b>Depois</b><button class="copy">Copiar código</button></div><pre><code>body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin:0;
+    padding: 0;
+    color:black;
+    background-color: white;
+    min-height: 100vh; /* Altura mínima da tela */
+    display: flex; /* Ativa o Flexbox */
+    flex-direction: column; /* Organiza em coluna */
+}
+
+html, body {
+    height: 100%;
+}</code></pre></div><p>100vh corresponde à altura visível do navegador. Flexbox organiza os filhos do body e column os coloca um abaixo do outro.</p><h3>1.2 — Localize o footer</h3><div class="code reference"><div><b>Antes</b><button class="copy">Copiar referência</button></div><pre><code>footer {
+    color: white;
+    background-color: #1a4db3;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}</code></pre></div><div class="code"><div><b>Depois</b><button class="copy">Copiar código</button></div><pre><code>footer {
+    color: white;
+    background-color: #1a4db3;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: auto; /* Empurra o rodapé para baixo */
+}</code></pre></div><p>A margem automática absorve o espaço livre acima do rodapé. Não use position: fixed nem acrescente main às páginas existentes. Preserve outras propriedades que já estejam no seu CSS.</p><div class="demofoot"><div><b>Antes</b><i>Cabeçalho</i><span>Conteúdo</span><i>Rodapé</i></div><div><b>Depois</b><i>Cabeçalho</i><span>Conteúdo</span><i style="margin-top:auto">Rodapé</i></div></div><h3>Por que não usar position: fixed?</h3><p>Um rodapé fixo pode ficar por cima de textos e formulários. Com a margem automática, ele permanece no fluxo da página. Se houver bastante conteúdo, você poderá rolar normalmente até o rodapé.</p><div class="check"><h3>Checkpoint — teste antes de avançar</h3><label><input type="checkbox"/> Rodapé no final das páginas curtas</label><label><input type="checkbox"/> Rodapé não sobrepõe conteúdo longo</label><label><input type="checkbox"/> Teste em todas as páginas e ao redimensionar</label></div><div class="actions"><button data-prev="">Anterior</button><button data-next="">Concluir e avançar</button></div></section><section data-step="2" hidden=""><div class="eyebrow">MANUAL DE FINALIZAÇÃO · 02/10</div><h2>2 — Dados dos cursos</h2><div class="learning"><strong>Dados antes da interface</strong><p>O cartão mostra poucas informações, mas a página de detalhes precisa de mais dados. Em vez de escrever três páginas diferentes, vamos guardar tudo em um único arquivo.</p><p><b>Por onde começar:</b> Abra DATA/cursos.json. Compare cada objeto com o exemplo completo. Preserve os dados que você já tem e acrescente as cinco propriedades novas em cada curso.</p></div><p>O JSON é um array de objetos. Cada objeto representa um curso. Vamos acrescentar objetivo, publico, conteudo, modalidade e nivel, como na TechEduca, mantendo cargaHoraria (no original é ch).</p><div class="code"><div><b>DATA/cursos.json — arquivo completo</b><button class="copy">Copiar código</button></div><pre><code>[
+    {
+        "id": 1,
+        "titulo": "Desenvolvimento WEB",
+        "descricao": "Aprenda HTML, CSS, JS e práticas modernas de desenvolvimento.",
+        "cargaHoraria": 40,
+        "img": "../IMAGES/DesenvolvimentoWEB.png",
+        "objetivo": "Desenvolver páginas web modernas, responsivas e organizadas.",
+        "publico": "Indicado para estudantes iniciantes que desejam aprender desenvolvimento web.",
+        "conteudo": "HTML, CSS, JavaScript, responsividade, organização de arquivos e boas práticas.",
+        "modalidade": "Presencial com práticas em laboratório.",
+        "nivel": "Iniciante"
+    },
+    {
+        "id": 2,
+        "titulo": "Informática Básica",
+        "descricao": "Domine o uso do computador e aplicativos essenciais",
+        "cargaHoraria": 30,
+        "img": "../IMAGES/InformáticaBásica.jpg",
+        "objetivo": "Capacitar o aluno para utilizar o computador de forma segura, produtiva e organizada.",
+        "publico": "Indicado para quem deseja desenvolver conhecimentos básicos em informática.",
+        "conteudo": "Windows, internet, e-mail, organização de arquivos, Word, Excel e PowerPoint básico.",
+        "modalidade": "Presencial",
+        "nivel": "Básico"
+    },
+    {
+        "id": 3,
+        "titulo": "Jogos Digitais",
+        "descricao": "Aprenda a desenvolver jogos digitais desde o design até a programação.",
+        "cargaHoraria": 60,
+        "img": "../IMAGES/JogosDigitais.jpg",
+        "objetivo": "Introduzir conceitos de criação de jogos, lógica de programação e desenvolvimento interativo.",
+        "publico": "Indicado para estudantes interessados em games, programação e criatividade digital.",
+        "conteudo": "Lógica de jogos, personagens, cenários, interatividade, mecânicas básicas e publicação de protótipos.",
+        "modalidade": "Presencial com atividades práticas",
+        "nivel": "Intermediário"
+    }
+]</code></pre></div><p>Use aspas duplas e não deixe vírgula após a última propriedade. O id é numérico e identifica cada curso. Os caminhos das imagens são relativos à página HTML.</p><h3>Leia as novas propriedades</h3><p><b>objetivo:</b> o que o estudante aprenderá; <b>publico:</b> para quem é o curso; <b>conteudo:</b> assuntos estudados; <b>modalidade:</b> como as aulas acontecem; <b>nivel:</b> grau de dificuldade. Não troque cargaHoraria por ch: o JavaScript da EduTech já usa o primeiro nome.</p><p>Se os cartões desaparecerem, abra F12 → Console. Um erro de JSON pode indicar aspas ou vírgulas incorretas. Confira também o nome e a extensão das imagens.</p><div class="check"><h3>Checkpoint — teste antes de avançar</h3><label><input type="checkbox"/> JSON válido</label><label><input type="checkbox"/> Três cartões continuam aparecendo com os dados originais</label></div><div class="actions"><button data-prev="">Anterior</button><button data-next="">Concluir e avançar</button></div></section><section data-step="3" hidden=""><div class="eyebrow">MANUAL DE FINALIZAÇÃO · 03/10</div><h2>3 — Página de detalhes</h2><div class="learning"><strong>Uma página, vários cursos</strong><p>Pense no ID como o número de identificação de um curso. O endereço leva esse número até a página de detalhes, que depois consulta o JSON.</p><p><b>Por onde começar:</b> Primeiro altere apenas o href dentro do template literal de renderizarCursos. Depois abra o arquivo vazio PAGES/detalhes-curso.html e monte a estrutura completa indicada.</p></div><p>Uma única página HTML exibirá qualquer curso. O ID enviado pela URL indica qual objeto deve ser localizado.</p><h3>3.1 — JS/cursos.js, dentro de renderizarCursos(lista)</h3><div class="code reference"><div><b>Antes</b><button class="copy">Copiar referência</button></div><pre><code>&lt;a class="curso" href="../PAGES/detalhes-curso.html"&gt;</code></pre></div><div class="code"><div><b>Depois</b><button class="copy">Copiar código</button></div><pre><code>&lt;a class="curso" href="../PAGES/detalhes-curso.html?id=${curso.id}"&gt;</code></pre></div><p>Mantenha esse trecho dentro do template literal existente. O parâmetro ?id=1 indica Desenvolvimento WEB; 2 indica Informática Básica; 3 indica Jogos Digitais.</p><div class="code"><div><b>PAGES/detalhes-curso.html — arquivo completo</b><button class="copy">Copiar código</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+    &lt;title&gt;Detalhes do Curso - EduTech&lt;/title&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="Sobre os cursos da EduTech"&gt;
+    &lt;link rel="stylesheet" href="../CSS/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- CABEÇALHO DO SITE --&gt;
+    &lt;header&gt;
+        &lt;div&gt;&lt;a href="../index.html" class="logo"&gt;Edu&lt;span&gt;Tech&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+        &lt;nav class="menu"&gt;
+            &lt;a href="../index.html"&gt;Início&lt;/a&gt;
+            &lt;a href="sobre.html"&gt;Sobre&lt;/a&gt;
+            &lt;a href="cursos.html" class="ativo"&gt;Cursos&lt;/a&gt;
+            &lt;a href="contato.html"&gt;Contato&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;!-- CONTEÚDO DA PÁGINA --&gt;
+    &lt;main class="container-detalhe-curso"&gt;
+        &lt;p id="mensagemCarregamento"&gt;Carregando informações do curso&lt;/p&gt;
+        &lt;article id="conteudoCurso" class="detalhe-card"&gt;
+            &lt;!-- Dados do curso inseridos pelo JavaScript --&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+    &lt;!-- RODAPÉ DO SITE --&gt;
+    &lt;footer&gt;
+        &lt;p&gt;2026 EduTech. Todos direitos reservados&lt;/p&gt;
+        &lt;p&gt;&lt;a href="contato.html"&gt;Entre em contato&lt;/a&gt;&lt;/p&gt;
+    &lt;/footer&gt;
+    &lt;script src="../JS/detalhes-curso.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><p>A tag main existe na página de detalhes da TechEduca. O article fica vazio até o JavaScript inserir os dados. mensagemCarregamento apresenta o estado da busca. O script será criado na próxima etapa.</p><h3>Confira o caminho dos arquivos</h3><p>O ../ volta uma pasta. Como detalhes-curso.html está em PAGES, ../CSS/style.css encontra a pasta CSS na raiz. O script ainda não existe: vamos criá-lo na etapa seguinte. Neste momento, ver apenas o texto de carregamento é esperado.</p><div class="check"><h3>Checkpoint — teste antes de avançar</h3><label><input type="checkbox"/> Cada cartão abre a URL com o ID correto</label><label><input type="checkbox"/> Estrutura HTML aparece; detalhes ainda pendentes</label></div><div class="actions"><button data-prev="">Anterior</button><button data-next="">Concluir e avançar</button></div></section><section data-step="4" hidden=""><div class="eyebrow">MANUAL DE FINALIZAÇÃO · 04/10</div><h2>4 — JavaScript dos detalhes</h2><div class="learning"><strong>Faça a página conversar com os dados</strong><p>O HTML é a estrutura; o JavaScript decide o que aparece nela. Vamos ler o ID, buscar o arquivo JSON e montar o conteúdo do curso escolhido.</p><p><b>Por onde começar:</b> Crie detalhes-curso.js dentro de JS, não dentro de PAGES. Escreva os seis blocos na ordem, um abaixo do outro. Não substitua o bloco anterior pelo próximo.</p></div><p>Crie JS/detalhes-curso.js. Os blocos abaixo devem ser acrescentados na ordem apresentada, no mesmo arquivo. Preserve os nomes das funções da TechEduca.</p><div class="code"><div><b>4.1 — Capturar elementos do DOM</b><button class="copy">Copiar código</button></div><pre><code>// Captura os elementos da página detalhes do curso
+const conteudoCurso = document.querySelector("#conteudoCurso");
+const mensagemCarregamento = document.querySelector("#mensagemCarregamento");</code></pre></div><p class="why"><b>Entenda:</b> Essas constantes apontam para elementos que já existem no HTML. O # indica um ID.</p><div class="code"><div><b>4.2 — Ler o ID da URL</b><button class="copy">Copiar código</button></div><pre><code>// Lê o identificador enviado na URL
+const parametros = new URLSearchParams(window.location.search);
+const idCurso = Number(parametros.get("id"));</code></pre></div><p class="why"><b>Entenda:</b> O endereço fornece texto; convertemos para número para que === compare valores do mesmo tipo.</p><p>URLSearchParams lê os parâmetros. Number converte o texto em número, para comparar com o id numérico do JSON.</p><div class="simulation"><label>Experimente o ID <select id="idDemo"><option>1</option><option>2</option><option>3</option><option>99</option></select></label><pre id="idResult"></pre></div><div class="code"><div><b>4.3 — Buscar o JSON</b><button class="copy">Copiar código</button></div><pre><code>// Função que carrega o curso
+async function carregarDetalhesCurso(){
+    try{
+        const resposta = await fetch("../DATA/cursos.json");
+        if(!resposta.ok){
+            throw new Error("Não foi possível carregar os cursos");
+        }
+        const cursos = await resposta.json();
+        const cursoEncontrado = cursos.find(curso =&gt; curso.id === idCurso);
+        if(!cursoEncontrado){
+            mostrarCursoNaoEncontrado();
+            return;
+        }
+        mostrarCurso(cursoEncontrado);
+    } catch(erro){
+        console.error("Erro ao carregar curso ", erro);
+        mensagemCarregamento.textContent = "Não foi possível carregar as informações do curso";
+    }
+}</code></pre></div><p class="why"><b>Entenda:</b> async permite usar await. O try reúne operações que podem falhar; catch trata a falha. return interrompe a função quando não há curso.</p><p>fetch busca o arquivo; await espera a resposta; json converte os dados. find retorna o primeiro objeto correspondente. Diferentemente de forEach (percorre) e filter (retorna uma lista), find retorna um único curso. resposta.ok corrige a verificação do original para detectar erros HTTP.</p><div class="code"><div><b>4.4 — Exibir informações</b><button class="copy">Copiar código</button></div><pre><code>// Função que exibe as informações do curso
+function mostrarCurso(curso){
+    mensagemCarregamento.textContent = "";
+    conteudoCurso.innerHTML = `
+        &lt;h3&gt;${curso.titulo}&lt;/h3&gt;
+        &lt;img src="${curso.img}" alt="${curso.titulo}" class="detalhe-imagem"&gt;
+        &lt;p&gt;${curso.descricao}&lt;/p&gt;
+        &lt;div class="infoBox"&gt;
+            &lt;p class="infoLabel"&gt;&lt;strong&gt;CH:&lt;/strong&gt;&lt;/p&gt;
+            &lt;p class="infoValor"&gt;${curso.cargaHoraria}h&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="infoBox"&gt;
+            &lt;p class="infoLabel"&gt;&lt;strong&gt;Nível:&lt;/strong&gt;&lt;/p&gt;
+            &lt;p class="infoValor"&gt;${curso.nivel}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="secaoDetalhe"&gt;
+            &lt;p class="infoLabel"&gt;&lt;strong&gt;Modalidade:&lt;/strong&gt;&lt;/p&gt;
+            &lt;p class="infoValor"&gt;${curso.modalidade}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="secaoDetalhe"&gt;
+            &lt;p class="infoLabel"&gt;&lt;strong&gt;Objetivo:&lt;/strong&gt;&lt;/p&gt;
+            &lt;p class="infoValor"&gt;${curso.objetivo}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="secaoDetalhe"&gt;
+            &lt;p class="infoLabel"&gt;&lt;strong&gt;Público:&lt;/strong&gt;&lt;/p&gt;
+            &lt;p class="infoValor"&gt;${curso.publico}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="secaoDetalhe"&gt;
+            &lt;p class="infoLabel"&gt;&lt;strong&gt;Conteúdo:&lt;/strong&gt;&lt;/p&gt;
+            &lt;p class="infoValor"&gt;${curso.conteudo}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;a href="cursos.html" class="btn-curso"&gt;Voltar para Cursos&lt;/a&gt;
+    `;
+}</code></pre></div><p class="why"><b>Entenda:</b> As crases permitem inserir expressões ${...} no HTML. Cada expressão lê uma propriedade do objeto recebido.</p><p>innerHTML insere o HTML construído com template literals. Use apenas os dados confiáveis do JSON local nesse trecho. Mantemos cargaHoraria e as classes do projeto original.</p><div class="code"><div><b>4.5 — Curso inexistente</b><button class="copy">Copiar código</button></div><pre><code>function mostrarCursoNaoEncontrado(){
+    mensagemCarregamento.textContent = "";
+    conteudoCurso.innerHTML = `
+        &lt;div class="detalhe-curso"&gt;
+            &lt;h1&gt;Curso não encontrado!&lt;/h1&gt;
+            &lt;p&gt;O curso não existe ou não está disponível&lt;/p&gt;
+        &lt;/div&gt;
+    `;
+}</code></pre></div><p class="why"><b>Entenda:</b> Limpe a mensagem de carregamento e informe que o ID não corresponde a um curso.</p><div class="code"><div><b>4.6 — Iniciar carregamento</b><button class="copy">Copiar código</button></div><pre><code>// Iniciar carregamento
+carregarDetalhesCurso();</code></pre></div><p class="why"><b>Entenda:</b> A chamada executa a função. Declarar uma função, por si só, não a executa.</p><h3>Acompanhe a execução mentalmente</h3><p>Se o endereço termina em ?id=2, parametros.get retorna o texto "2". Number transforma esse texto no número 2. find compara cada id até encontrar Informática Básica. A função mostrarCurso recebe esse objeto e substitui o conteúdo do article. Se nenhum objeto corresponder, a outra função apresenta uma mensagem.</p><p>Se aparecer undefined, compare os nomes das propriedades no JSON com os nomes usados no template. Se aparecer erro 404, confira a pasta DATA e o caminho do fetch. Se aparecer null ao acessar um elemento, confira os IDs no HTML.</p><div class="check"><h3>Checkpoint — teste antes de avançar</h3><label><input type="checkbox"/> Os três IDs mostram informações diferentes</label><label><input type="checkbox"/> ID 99 mostra curso não encontrado</label><label><input type="checkbox"/> Botão Voltar para Cursos funciona</label></div><div class="actions"><button data-prev="">Anterior</button><button data-next="">Concluir e avançar</button></div></section><section data-step="5" hidden=""><div class="eyebrow">MANUAL DE FINALIZAÇÃO · 05/10</div><h2>5 — Estilização dos detalhes</h2><div class="learning"><strong>Dê forma ao conteúdo</strong><p>Agora os dados já aparecem, mas precisam de espaçamento, alinhamento e destaque. Cada classe do HTML gerado corresponde a uma regra CSS.</p><p><b>Por onde começar:</b> Abra CSS/style.css. Acrescente as regras de detalhes ao final, antes das media queries, se já existirem. Se uma classe já estiver definida, complemente-a em vez de duplicá-la.</p></div><p>Acrescente os blocos ao final de CSS/style.css. As classes são as da TechEduca. Corrigimos padding sem unidade e line-height excessivo do original.</p><div class="code"><div><b>5.1 — Container</b><button class="copy">Copiar código</button></div><pre><code>.container-detalhe-curso {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}</code></pre></div><p class="why"><b>Entenda:</b> O padding separa o conteúdo das extremidades.</p><div class="code"><div><b>5.2 — Cartão</b><button class="copy">Copiar código</button></div><pre><code>.detalhe-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}</code></pre></div><p class="why"><b>Entenda:</b> O Flexbox organiza os elementos em coluna e centraliza os filhos.</p><p>max-width limita a largura, margin centraliza, padding cria espaço interno, gap separa os filhos, align-items centraliza e box-shadow aplica sombra.</p><div class="code"><div><b>5.3 — Imagem</b><button class="copy">Copiar código</button></div><pre><code>.detalhe-imagem {
+    width: 300px;
+    max-width: 100%;
+    height: 250px;
+    border-radius: 8px;
+    object-fit: contain;
+}</code></pre></div><p class="why"><b>Entenda:</b> contain preserva a imagem inteira; max-width evita que ultrapasse o espaço disponível.</p><p>object-fit: contain preserva a imagem inteira.</p><div class="code"><div><b>5.4 — Caixas</b><button class="copy">Copiar código</button></div><pre><code>.infoBox {
+    background-color: #f5f5f5;
+    padding: 15px;
+    width: 500px;
+    max-width: 100%;
+    box-sizing: border-box;
+    height: 150px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    gap: 12px;
+}</code></pre></div><p class="why"><b>Entenda:</b> A largura máxima evita transbordamento; box-sizing inclui o padding na largura.</p><div class="code"><div><b>5.5 — Seções</b><button class="copy">Copiar código</button></div><pre><code>.secaoDetalhe {
+    margin-bottom: 20px;
+}</code></pre></div><p class="why"><b>Entenda:</b> A margem inferior separa as seções.</p><div class="code"><div><b>5.6 — Títulos e valores</b><button class="copy">Copiar código</button></div><pre><code>.infoLabel {
+    color: #1a4db3;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 8px;
+    text-align: center;
+}
+.infoValor {
+    color: #222;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 20px;
+}</code></pre></div><p class="why"><b>Entenda:</b> O título recebe destaque; o valor usa espaçamento de linha adequado.</p><div class="code"><div><b>5.7 — Botão</b><button class="copy">Copiar código</button></div><pre><code>.btn-curso {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 15px;
+    background-color: #1a4db3;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.btn-curso:hover {
+    background-color: #ff6a00;
+}</code></pre></div><p class="why"><b>Entenda:</b> O hover muda a cor quando o ponteiro passa sobre o link.</p><div class="simulation"><label>Prévia ilustrativa <select id="preview"><option value="1">Desenvolvimento WEB</option><option value="2">Informática Básica</option><option value="3">Jogos Digitais</option><option value="99">ID inexistente</option></select></label><div id="previewResult"></div></div><h3>Relacione cada regra com o HTML</h3><p>container-detalhe-curso separa a área do cabeçalho e rodapé; detalhe-card organiza os elementos em coluna; detalhe-imagem controla a imagem; infoBox destaca carga horária e nível; secaoDetalhe separa os textos; infoLabel e infoValor diferenciam título e conteúdo; btn-curso estiliza o link de retorno. O gap da infoBox não produz efeito sem um layout flex ou grid; podemos mantê-lo por fidelidade ao original, sem depender dele.</p><div class="check"><h3>Checkpoint — teste antes de avançar</h3><label><input type="checkbox"/> Cartão centralizado</label><label><input type="checkbox"/> Imagem proporcional</label><label><input type="checkbox"/> Informações legíveis e botão estilizado</label></div><div class="actions"><button data-prev="">Anterior</button><button data-next="">Concluir e avançar</button></div></section><section data-step="6" hidden=""><div class="eyebrow">MANUAL DE FINALIZAÇÃO · 06/10</div><h2>6 — Contato no MySQL</h2><div class="learning"><strong>Do formulário ao banco</strong><p>Até aqui, enviar uma mensagem não significa salvá-la. O terminal mostra os dados, mas eles desaparecem quando o servidor é encerrado. Vamos gravar um registro no MySQL.</p><p><b>Por onde começar:</b> Crie a tabela primeiro, depois substitua a rota existente no servidor e por último adapte a leitura da resposta no JavaScript. Essa ordem evita testar uma rota que depende de uma tabela inexistente.</p></div><p>O formulário já envia dados ao servidor, mas nem a EduTech nem a TechEduca original armazenam as mensagens. Esta é uma ampliação solicitada, usando a mesma técnica do cadastro.</p><div class="code"><div><b>6.1 — MySQL Workbench, no banco da EduTech</b><button class="copy">Copiar código</button></div><pre><code>CREATE TABLE IF NOT EXISTS tb_contatos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    mensagem TEXT NOT NULL,
+    data_envio DATETIME DEFAULT CURRENT_TIMESTAMP
+);</code></pre></div><p>id é a chave primária automática; VARCHAR guarda textos curtos; TEXT guarda a mensagem; DATETIME registra a data e hora automaticamente. A tabela é independente de tb_usuarios, pois visitantes podem enviar mensagens.</p><div class="code reference"><div><b>6.2 — server.js: rota antiga</b><button class="copy">Copiar referência</button></div><pre><code>app.post("/contato",(req,res) =&gt; {
+    console.log(req.body);
+    res.send("Mensagem recebida com sucesso!");
+});</code></pre></div><div class="code"><div><b>Substitua a rota inteira por esta</b><button class="copy">Copiar código</button></div><pre><code>// Recebe e salva os dados do formulário
+app.post("/contato", async (req,res) =&gt; {
+    try{
+        const {nome,email,mensagem} = req.body;
+        // Valida os campos e evita textos apenas com espaços
+        if(typeof nome !== "string" || typeof email !== "string" ||
+           typeof mensagem !== "string" || !nome.trim() ||
+           !email.trim() || !mensagem.trim()){
+            return res.status(400).json({erro: "Preencha todos os campos!"});
+        }
+        // Insere os dados no banco de dados
+        await db.execute(
+            "INSERT INTO tb_contatos(nome,email,mensagem) VALUES(?,?,?)",
+            [nome,email,mensagem]
+        );
+        res.status(201).json({mensagem: "Mensagem enviada com sucesso!"});
+    } catch(erro){
+        console.error(erro);
+        res.status(500).json({erro: "Erro ao enviar mensagem!"});
+    }
+});</code></pre></div><p>Assim como no cadastro, usamos POST, req.body, try/catch, await db.execute e INSERT INTO. Os pontos de interrogação são parâmetros SQL. A conexão já existe: const db = require("./db.js"); não duplique a importação.</p><div class="code"><div><b>6.3 — JS/contato.js: antes</b><button class="copy">Copiar código</button></div><pre><code>const dados = await resposta.text();
+alert(dados);
+form.reset();</code></pre></div><div class="code"><div><b>Depois — dentro do try existente</b><button class="copy">Copiar código</button></div><pre><code>const dados = await resposta.json();
+alert(dados.mensagem || dados.erro);
+if(resposta.ok){
+    form.reset();
+}</code></pre></div><div class="code"><div><b>Substitua o catch existente</b><button class="copy">Copiar código</button></div><pre><code>} catch(erro){
+    console.log("Erro: ", erro);
+    alert("Erro ao conectar com o servidor!");
+}</code></pre></div><p>Preserve a captura dos campos, novaMensagem, o evento submit e fetch POST. Agora o servidor retorna JSON, não texto. O formulário só deve ser limpo após sucesso. Fluxo: contato.html → contato.js → POST /contato → server.js → db.js → tb_contatos.</p><div class="code"><div><b>6.4 — Reinicie o servidor (Ctrl+C antes)</b><button class="copy">Copiar código</button></div><pre><code>node server.js</code></pre></div><div class="code"><div><b>6.5 — Consulte o banco após enviar uma mensagem fictícia</b><button class="copy">Copiar código</button></div><pre><code>SELECT * FROM tb_contatos;</code></pre></div><h3>Entenda o INSERT</h3><p>Os três sinais ? correspondem, na mesma ordem, a nome, email e mensagem. O driver MySQL trata os valores como parâmetros, sem concatená-los ao SQL. await espera o banco confirmar a operação antes de responder 201. Se a consulta falhar, catch retorna 500 e o formulário permanece preenchido.</p><p>Se o Workbench informar que nenhuma base foi selecionada, selecione o schema correto. Se o servidor informar que tb_contatos não existe, confira se criou a tabela no mesmo banco indicado no .env. Teste com dados fictícios.</p><div class="check"><h3>Checkpoint — teste antes de avançar</h3><label><input type="checkbox"/> Tabela criada</label><label><input type="checkbox"/> Mensagem aparece no banco</label><label><input type="checkbox"/> Campos vazios rejeitados</label><label><input type="checkbox"/> Formulário limpa apenas no sucesso</label><label><input type="checkbox"/> Servidor desligado gera aviso</label></div><div class="actions"><button data-prev="">Anterior</button><button data-next="">Concluir e avançar</button></div></section><section data-step="7" hidden=""><div class="eyebrow">MANUAL DE FINALIZAÇÃO · 07/10</div><h2>7 — Verificação da sessão</h2><div class="learning"><strong>Como o site lembra de você?</strong><p>Quando você faz login, o servidor guarda uma sessão e o navegador recebe um cookie de identificação. Em uma nova requisição, esse cookie permite localizar a sessão.</p><p><b>Por onde começar:</b> Confira o trecho de login que já existe. Acrescente a rota /me antes de app.listen. Depois insira o script na página de cursos, imediatamente após a abertura de body.</p></div><p>Na TechEduca a página de cursos consulta /me diretamente no HTML. Vamos manter essa técnica, sem criar uma área de usuário nova.</p><div class="code reference"><div><b>7.1 — Trecho já existente na rota /login (não duplicar)</b><button class="copy">Copiar referência</button></div><pre><code>req.session.usuario = {
+    id: usuario.id,
+    nome: usuario.nome,
+    email: usuario.email
+};</code></pre></div><div class="code"><div><b>7.2 — server.js, após /login e antes de app.listen</b><button class="copy">Copiar código</button></div><pre><code>// Verifica se existe uma sessão ativa
+app.get("/me", (req,res) =&gt; {
+    if(!req.session.usuario){
+        return res.status(401).json({logado: false});
+    }
+    res.json({
+        logado: true,
+        usuario: req.session.usuario
+    });
+});</code></pre></div><p>A rota consulta a sessão do servidor, não o banco. 401 indica ausência de sessão; 200 indica sucesso.</p><div class="simulation"><label>Simular sessão <select id="sessionDemo"><option value="yes">Com sessão</option><option value="no">Sem sessão</option></select></label><pre id="sessionResult"></pre></div><div class="code"><div><b>7.3 — PAGES/cursos.html: logo após abrir body</b><button class="copy">Copiar código</button></div><pre><code>&lt;script&gt;
+    // Pergunta ao servidor se tem alguém logado
+    fetch("http://localhost:3000/me", {
+        credentials: "include" // Envia o cookie de sessão
+    })
+    .then(resposta =&gt; {
+        if(!resposta.ok){
+            alert("Você precisa fazer o login para acessar os cursos!");
+            window.location.href = "login.html";
+        }
+    })
+    .catch(erro =&gt; {
+        console.error(erro);
+        alert("Erro ao conectar com o servidor!");
+        window.location.href = "login.html";
+    });
+&lt;/script&gt;</code></pre></div><p>credentials: include envia o cookie; then trata a resposta; catch trata falhas de rede. Reutilize o mesmo script em detalhes-curso.html se quiser impedir a navegação direta sem login (ampliação opcional). Esta verificação no navegador não protege arquivos públicos nem dados privados no servidor.</p><h3>Observe a sessão no navegador</h3><p>Abra F12 → Network, atualize a página de cursos e localize a requisição me. Confira o status. Faça o teste sem login em uma janela anônima. Se mesmo após entrar receber 401, confira credentials: include no login e em /me, o CORS e o uso consistente de localhost. Não copie nem compartilhe o valor do cookie.</p><div class="check"><h3>Checkpoint — teste antes de avançar</h3><label><input type="checkbox"/> Sem sessão redireciona para login</label><label><input type="checkbox"/> Com sessão abre cursos</label><label><input type="checkbox"/> Atualizar a página mantém sessão</label></div><div class="actions"><button data-prev="">Anterior</button><button data-next="">Concluir e avançar</button></div></section><section data-step="8" hidden=""><div class="eyebrow">MANUAL DE FINALIZAÇÃO · 08/10</div><h2>8 — Logout</h2><div class="learning"><strong>Encerrar é diferente de fechar a aba</strong><p>Fechar a página não necessariamente encerra uma sessão. O logout precisa avisar ao servidor que aquela sessão não deve mais ser utilizada.</p><p><b>Por onde começar:</b> Escolha apenas uma versão da rota /logout (preferencialmente a recomendada). Acrescente o botão Sair no menu e o script de clique no final da página de cursos.</p></div><p>A TechEduca possui a rota /logout, mas o HTML consultado não possui botão para acioná-la. Vamos reproduzir a rota e acrescentar o acionamento.</p><div class="code"><div><b>8.1 — server.js: versão fiel ao original</b><button class="copy">Copiar código</button></div><pre><code>app.post("/logout", (req,res) =&gt; {
+    req.session.destroy(() =&gt; {
+        res.clearCookie("edutech.sid");
+        res.json({mensagem: "Logout realizado"});
+    });
+});</code></pre></div><div class="code"><div><b>Versão recomendada — use somente esta OU a anterior</b><button class="copy">Copiar código</button></div><pre><code>app.post("/logout", (req,res) =&gt; {
+    req.session.destroy((erro) =&gt; {
+        if(erro){
+            return res.status(500).json({erro: "Erro ao encerrar sessão!"});
+        }
+        res.clearCookie("edutech.sid");
+        res.json({mensagem: "Logout realizado"});
+    });
+});</code></pre></div><p>Insira antes de app.listen. destroy encerra a sessão; clearCookie remove o cookie. O nome edutech.sid deve ser igual ao definido na configuração de sessão.</p><div class="code"><div><b>8.2 — PAGES/cursos.html: menu com botão Sair</b><button class="copy">Copiar código</button></div><pre><code>&lt;nav class="menu"&gt;
+    &lt;a href="../index.html"&gt;Início&lt;/a&gt;
+    &lt;a href="sobre.html"&gt;Sobre&lt;/a&gt;
+    &lt;a href="cursos.html" class="ativo"&gt;Cursos&lt;/a&gt;
+    &lt;a href="contato.html"&gt;Contato&lt;/a&gt;
+    &lt;button id="btnLogout" type="button"&gt;Sair&lt;/button&gt;
+&lt;/nav&gt;</code></pre></div><div class="code"><div><b>8.3 — Após importar cursos.js, antes de fechar body</b><button class="copy">Copiar código</button></div><pre><code>&lt;script&gt;
+    const btnLogout = document.getElementById("btnLogout");
+    btnLogout.addEventListener("click", async function(){
+        try{
+            const resposta = await fetch("http://localhost:3000/logout", {
+                method: "POST",
+                credentials: "include"
+            });
+            const dados = await resposta.json();
+            if(resposta.ok){
+                alert(dados.mensagem);
+                window.location.href = "login.html";
+            } else {
+                alert(dados.erro);
+            }
+        } catch(erro){
+            console.error(erro);
+            alert("Erro ao conectar com o servidor!");
+        }
+    });
+&lt;/script&gt;</code></pre></div><p>Fluxo: POST /login cria sessão → GET /me verifica → cursos → POST /logout encerra → login. O evento click utiliza a mesma técnica de eventos e fetch das aulas.</p><h3>Teste o encerramento de verdade</h3><p>Depois de clicar em Sair, atualize a página de cursos ou digite seu endereço novamente. O servidor deve retornar 401 em /me. Se você colocou a verificação também nos detalhes, repita o teste nessa página. Se o botão não responder, confira o id btnLogout e se o script vem depois do botão.</p><div class="check"><h3>Checkpoint — teste antes de avançar</h3><label><input type="checkbox"/> Botão Sair funciona</label><label><input type="checkbox"/> Após sair, /me retorna 401</label><label><input type="checkbox"/> Acesso direto a cursos solicita login novamente</label></div><div class="actions"><button data-prev="">Anterior</button><button data-next="">Concluir e avançar</button></div></section><section data-step="9" hidden=""><div class="eyebrow">MANUAL DE FINALIZAÇÃO · 09/10</div><h2>9 — Organização e responsividade</h2><div class="learning"><strong>Organize para diferentes telas</strong><p>O mesmo site precisa funcionar em um monitor e em um celular. CSS Grid distribui os cartões; as media queries reorganizam o menu quando falta espaço.</p><p><b>Por onde começar:</b> Acrescente as regras de grid, adapte o cartão em cursos.js e confira as media queries no final do CSS. Se já houver uma regra com o mesmo seletor, combine as propriedades.</p></div><p>Vamos aplicar o CSS Grid e as media queries existentes na TechEduca, sem trocar a identidade visual da EduTech.</p><div class="code"><div><b>9.1 — CSS/style.css</b><button class="copy">Copiar código</button></div><pre><code>.cursos {
+    padding: 30px 20px;
+    text-align: center;
+}
+.cursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    align-items: stretch;
+}</code></pre></div><p>auto-fit ajusta a quantidade de colunas; minmax define mínimo de 200px e máximo de uma fração do espaço; gap separa os cartões; stretch preenche a altura disponível.</p><div class="simulation"><label>Largura disponível <input id="gridRange" max="1000" min="220" type="range" value="850"/><output id="gridValue"></output></label><div id="gridDemo"><div>Desenvolvimento WEB</div><div>Informática Básica</div><div>Jogos Digitais</div></div></div><div class="code"><div><b>9.2 — JS/cursos.js: antes</b><button class="copy">Copiar código</button></div><pre><code>card.classList.add("card-curso");</code></pre></div><div class="code"><div><b>Depois</b><button class="copy">Copiar código</button></div><pre><code>card.classList.add("card-curso","curso");</code></pre></div><div class="code reference"><div><b>Antes — após etapa 3</b><button class="copy">Copiar referência</button></div><pre><code>card.innerHTML = `
+    &lt;a class="curso" href="../PAGES/detalhes-curso.html?id=${curso.id}"&gt;
+        &lt;h3&gt;${curso.titulo}&lt;/h3&gt;
+        &lt;img src="${curso.img}"&gt;
+        &lt;p&gt;${curso.descricao}&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;CH:&lt;/strong&gt;${curso.cargaHoraria}h&lt;/p&gt;
+    &lt;/a&gt;
+`;</code></pre></div><div class="code"><div><b>Depois — botão Ver detalhes</b><button class="copy">Copiar código</button></div><pre><code>card.innerHTML = `
+    &lt;h3&gt;${curso.titulo}&lt;/h3&gt;
+    &lt;img src="${curso.img}" title="${curso.titulo}" alt="${curso.descricao}"&gt;
+    &lt;p&gt;${curso.descricao}&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;CH:&lt;/strong&gt;${curso.cargaHoraria}h&lt;/p&gt;
+    &lt;a href="detalhes-curso.html?id=${curso.id}" class="btn-curso"&gt;Ver detalhes&lt;/a&gt;
+`;</code></pre></div><p>Preserve listaCursos.appendChild(card), a função de busca e carregarCursos(). O link estilizado evita aninhar botão dentro de link, como ocorria no original.</p><div class="code"><div><b>9.3 — Media query de 768px (inclui ajuste complementar dos detalhes)</b><button class="copy">Copiar código</button></div><pre><code>@media (max-width: 768px){
+    header {
+        flex-direction: column;
+        align-items: center;
+    }
+    .menu {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    .menu a { display: block; }
+    .curso {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 8px;
+    }
+    .detalhe-card {
+        margin: 0 15px;
+        padding: 15px;
+    }
+    .detalhe-imagem { max-width: 100%; }
+    .infoBox {
+        max-width: 100%;
+        height: auto;
+        box-sizing: border-box;
+    }
+}</code></pre></div><div class="code"><div><b>9.4 — Media query de 480px</b><button class="copy">Copiar código</button></div><pre><code>@media (max-width: 480px){
+    h1 { font-size: 28px; }
+    p { font-size: 16px; }
+    form { padding: 0 10px; }
+}</code></pre></div><p>A TechEduca usa .topo; na EduTech o seletor é header. Os ajustes de largura dos detalhes evitam transbordamento em celulares.</p><div class="code"><div><b>9.5 — Logo em PAGES/cursos.html: antes</b><button class="copy">Copiar código</button></div><pre><code>&lt;a href="index.html" class="logo"&gt;Edu&lt;span&gt;Tech&lt;/span&gt;&lt;/a&gt;</code></pre></div><div class="code"><div><b>Depois</b><button class="copy">Copiar código</button></div><pre><code>&lt;a href="../index.html" class="logo"&gt;Edu&lt;span&gt;Tech&lt;/span&gt;&lt;/a&gt;</code></pre></div><p>O ../ retorna à pasta principal. Confira os links nas outras páginas. Use F12 e o modo de dispositivo móvel para testar.</p><h3>Teste com o navegador</h3><p>Pressione F12 e ative a barra de dispositivos móveis. Experimente 375px, 768px e uma largura de computador. Procure textos cortados, rolagem horizontal e imagens deformadas. Se houver transbordamento, inspecione a largura do elemento. Preserve a estrutura e as cores da EduTech.</p><div class="check"><h3>Checkpoint — teste antes de avançar</h3><label><input type="checkbox"/> Grid se adapta à largura</label><label><input type="checkbox"/> Menu fica em coluna em telas pequenas</label><label><input type="checkbox"/> Detalhes não ultrapassam a tela</label><label><input type="checkbox"/> Logo retorna à página inicial</label></div><div class="actions"><button data-prev="">Anterior</button><button data-next="">Concluir e avançar</button></div></section><section data-step="10" hidden=""><div class="eyebrow">MANUAL DE FINALIZAÇÃO · 10/10</div><h2>10 — Testes finais e versionamento</h2><div class="learning"><strong>Teste como se fosse um usuário</strong><p>Não basta o código estar escrito: precisamos demonstrar que cada requisito funciona. Teste situações de sucesso e de erro, não apenas o caminho ideal.</p><p><b>Por onde começar:</b> Reinicie o servidor, abra o site pelo Live Server e siga o checklist. Só depois registre as alterações no Git. Confira os arquivos preparados para commit antes de enviar.</p></div><p>O desenvolvimento termina com testes, depuração e registro das alterações. Confira as cinco rotas: POST /contato, POST /cadastro, POST /login, GET /me, POST /logout. Todas devem estar antes de app.listen.</p><div class="code reference"><div><b>Inicialização existente — não duplicar</b><button class="copy">Copiar referência</button></div><pre><code>app.listen(3000, ()=&gt;{
+    console.log("Servidor rodando em http://localhost:3000");
+});</code></pre></div><p>Códigos HTTP: 200 OK; 201 criado; 400 dados inválidos; 401 sem autenticação; 409 conflito de cadastro; 500 erro interno. Confira os códigos efetivamente usados em suas rotas.</p><div class="code"><div><b>Consultar usuários (sem expor senhas)</b><button class="copy">Copiar código</button></div><pre><code>SELECT id, nome, email FROM tb_usuarios ORDER BY id DESC;</code></pre></div><div class="code"><div><b>Consultar contatos</b><button class="copy">Copiar código</button></div><pre><code>SELECT * FROM tb_contatos ORDER BY id DESC;</code></pre></div><div class="code"><div><b>Confira .gitignore antes de adicionar arquivos</b><button class="copy">Copiar código</button></div><pre><code>.env
+node_modules/</code></pre></div><p>Se algum segredo já estiver versionado, apenas adicionar ao .gitignore não o remove do histórico. Avise o instrutor e troque as credenciais.</p><div class="code"><div><b>Git — execute na ordem</b><button class="copy">Copiar código</button></div><pre><code>git status
+git add .
+git status
+git commit -m "Finaliza funcionalidades do projeto EduTech"
+git push</code></pre></div><p>Prefira commits por etapa: Corrige posicionamento do rodape; Complementa informacoes dos cursos no JSON; Implementa pagina de detalhes; Estiliza pagina de detalhes; Integra contato ao MySQL; Implementa verificacao de sessao; Implementa logout; Melhora responsividade; Realiza testes finais.</p><h3>Explique o que você aprendeu</h3><p>Antes de concluir, tente explicar sem ler o código: como o ID chega à página de detalhes? Por que usamos await no INSERT? Qual a diferença entre login, /me e logout? Como o CSS Grid decide a quantidade de colunas? O que um commit registra?</p><p>Se não conseguir responder alguma pergunta, volte à etapa correspondente e refaça o teste. O objetivo não é apenas copiar o código, mas conseguir explicar e modificar o projeto.</p><div class="check"><h3>Checkpoint — teste antes de avançar</h3><label><input type="checkbox"/> Links e logo funcionam</label><label><input type="checkbox"/> Rodapé correto</label><label><input type="checkbox"/> Menu responsivo</label><label><input type="checkbox"/> Cartões organizados</label><label><input type="checkbox"/> Cadastro salva no MySQL</label><label><input type="checkbox"/> E-mail duplicado rejeitado</label><label><input type="checkbox"/> Senha armazenada como hash</label><label><input type="checkbox"/> Login válido funciona</label><label><input type="checkbox"/> Login inválido rejeitado</label><label><input type="checkbox"/> /me identifica sessão</label><label><input type="checkbox"/> Sem sessão redireciona</label><label><input type="checkbox"/> Logout encerra sessão</label><label><input type="checkbox"/> Três cursos carregam</label><label><input type="checkbox"/> Busca filtra</label><label><input type="checkbox"/> IDs corretos</label><label><input type="checkbox"/> Ver detalhes funciona</label><label><input type="checkbox"/> Dados de cada curso corretos</label><label><input type="checkbox"/> ID inexistente tratado</label><label><input type="checkbox"/> Voltar funciona</label><label><input type="checkbox"/> Tabela de contatos criada</label><label><input type="checkbox"/> Mensagens salvas</label><label><input type="checkbox"/> Campos vazios rejeitados</label><label><input type="checkbox"/> Formulário limpa somente no sucesso</label><label><input type="checkbox"/> Falhas de comunicação tratadas</label><label><input type="checkbox"/> Console sem erros inesperados</label><label><input type="checkbox"/> Caminhos corretos</label><label><input type="checkbox"/> .env não publicado</label><label><input type="checkbox"/> node_modules não versionada</label><label><input type="checkbox"/> GitHub atualizado</label></div><h3>Resultado esperado e indicadores</h3><p>Fluxo final: início → login/cadastro → sessão → catálogo → detalhes → logout. Contato → servidor → MySQL. I1 ambiente (VS Code, Node, Live Server, Workbench); I2 requisitos; I3 CSS; I4 banco; I5 testes; I6 Git. O único novo arquivo de código é JS/detalhes-curso.js. A publicação em produção e sessões persistentes não fazem parte desta prática local.</p><p>Sugestão de aula: 10 min preparação, 10 rodapé, 15 JSON, 45 detalhes, 20 CSS, 15 intervalo, 35 contato, 30 sessão/logout, 25 responsividade, 35 testes (240 minutos).</p><div class="actions"><button data-prev="">Anterior</button><button data-next="">Concluir e avançar</button></div></section></main></div><footer>EduTech · Prática guiada · Progresso salvo neste navegador, quando disponível.</footer><div id="notice" role="status"></div><script>
+const courses=[{"id": 1, "titulo": "Desenvolvimento WEB", "descricao": "Aprenda HTML, CSS, JS e práticas modernas de desenvolvimento.", "cargaHoraria": 40, "img": "../IMAGES/DesenvolvimentoWEB.png", "objetivo": "Desenvolver páginas web modernas, responsivas e organizadas.", "publico": "Indicado para estudantes iniciantes que desejam aprender desenvolvimento web.", "conteudo": "HTML, CSS, JavaScript, responsividade, organização de arquivos e boas práticas.", "modalidade": "Presencial com práticas em laboratório.", "nivel": "Iniciante"}, {"id": 2, "titulo": "Informática Básica", "descricao": "Domine o uso do computador e aplicativos essenciais", "cargaHoraria": 30, "img": "../IMAGES/InformáticaBásica.jpg", "objetivo": "Capacitar o aluno para utilizar o computador de forma segura, produtiva e organizada.", "publico": "Indicado para quem deseja desenvolver conhecimentos básicos em informática.", "conteudo": "Windows, internet, e-mail, organização de arquivos, Word, Excel e PowerPoint básico.", "modalidade": "Presencial", "nivel": "Básico"}, {"id": 3, "titulo": "Jogos Digitais", "descricao": "Aprenda a desenvolver jogos digitais desde o design até a programação.", "cargaHoraria": 60, "img": "../IMAGES/JogosDigitais.jpg", "objetivo": "Introduzir conceitos de criação de jogos, lógica de programação e desenvolvimento interativo.", "publico": "Indicado para estudantes interessados em games, programação e criatividade digital.", "conteudo": "Lógica de jogos, personagens, cenários, interatividade, mecânicas básicas e publicação de protótipos.", "modalidade": "Presencial com atividades práticas", "nivel": "Intermediário"}]; const sections=[...document.querySelectorAll('section[data-step]')];let state={current:0,checks:{},done:[]};try{const saved=JSON.parse(localStorage.getItem('edutech-manual-v1'));if(saved&&saved.checks&&Array.isArray(saved.done))state=saved}catch(e){};function save(){try{localStorage.setItem('edutech-manual-v1',JSON.stringify(state))}catch(e){}}function notify(t){const n=document.querySelector('#notice');n.textContent=t;n.style.display='block';clearTimeout(window.noticeTimer);window.noticeTimer=setTimeout(()=>n.style.display='none',2600)}function update(){document.querySelector('#progress').value=state.done.length;document.querySelector('#progressText').textContent=state.done.length+' de 11 módulos concluídos';document.querySelectorAll('[data-go]').forEach(b=>{const i=+b.dataset.go;b.classList.toggle('active',i===state.current);b.classList.toggle('done',state.done.includes(i));b.setAttribute('aria-current',i===state.current?'step':'false')})}function go(i){state.current=Math.max(0,Math.min(10,i));sections.forEach((s,j)=>s.hidden=j!==state.current);update();save();window.scrollTo(0,0)}sections.forEach((s,i)=>{const checks=[...s.querySelectorAll('input[type=checkbox]')];checks.forEach((c,j)=>{const k=i+'-'+j;c.checked=!!state.checks[k];c.onchange=()=>{state.checks[k]=c.checked;if(!c.checked)state.done=state.done.filter(x=>x!==i);save();update()}});s.querySelector('[data-prev]').onclick=()=>go(i-1);s.querySelector('[data-prev]').disabled=i===0;s.querySelector('[data-next]').textContent=i===10?'Finalizar manual':'Concluir e avançar';s.querySelector('[data-next]').onclick=()=>{if(checks.some(c=>!c.checked)){notify('Realize e marque todos os testes desta etapa.');checks.find(c=>!c.checked).focus();return}if(!state.done.includes(i))state.done.push(i);save();update();if(i<10)go(i+1);else notify(state.done.length===11?'Manual concluído!':'Revise os módulos pendentes no menu.')}});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const t=b.closest('.code').querySelector('code').textContent;try{await navigator.clipboard.writeText(t);notify('Código copiado!')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();notify(ok?'Código copiado!':'Selecione e copie o código manualmente.')}});document.querySelector('#export').onclick=()=>{const t=sections.map((s,i)=>s.querySelector('h2').textContent+'\n'+[...s.querySelectorAll('.check label')].map(l=>(l.querySelector('input').checked?'[x] ':'[ ] ')+l.textContent.trim()).join('\n')).join('\n\n');const u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='progresso-edutech.txt';a.click();URL.revokeObjectURL(u)};function demo(){const id=+document.querySelector('#idDemo').value;document.querySelector('#idResult').textContent='window.location.search → ?id='+id+'\nparametros.get("id") → "'+id+'"\nNumber(...) → '+id+'\nfind() → '+(courses.find(c=>c.id===id)?.titulo||'undefined')}document.querySelector('#idDemo').onchange=demo;demo();function preview(){const c=courses.find(c=>c.id===+document.querySelector('#preview').value);const el=document.querySelector('#previewResult');el.replaceChildren();if(!c){el.textContent='Curso não encontrado!';return}const title=document.createElement('h3');title.textContent=c.titulo;el.append(title);for(const [k,v] of Object.entries({Descrição:c.descricao,'Carga horária':c.cargaHoraria+'h',Nível:c.nivel,Modalidade:c.modalidade,Objetivo:c.objetivo,Público:c.publico,Conteúdo:c.conteudo})){const p=document.createElement('p');p.textContent=k+': '+v;el.append(p)}}document.querySelector('#preview').onchange=preview;preview();function sess(){const yes=document.querySelector('#sessionDemo').value==='yes';document.querySelector('#sessionResult').textContent=(yes?'200 OK':'401 Unauthorized')+'\n'+JSON.stringify(yes?{logado:true,usuario:{id:1,nome:'João Silva',email:'joao@example.com'}}:{logado:false},null,2)}document.querySelector('#sessionDemo').onchange=sess;sess();function grid(){const w=+document.querySelector('#gridRange').value;const n=Math.min(3,Math.max(1,Math.floor((w+15)/215)));document.querySelector('#gridValue').textContent=w+'px · '+n+' coluna(s)';document.querySelector('#gridDemo').style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))'}document.querySelector('#gridRange').oninput=grid;grid();go(state.current);
+</script></body></html>
