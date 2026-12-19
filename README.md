@@ -1,3 +1,4 @@
+
 # Manual EduTech — Finalização do projeto
 
 Manual interativo e didático da **UC7 — Desenvolver aplicações web**, elaborado para que os estudantes finalizem o Projeto EduTech com autonomia e entendam as implementações de HTML, CSS, JavaScript, Node.js, Express e MySQL.
@@ -34,3 +35,13 @@ Também é possível abrir o arquivo `index.html` diretamente no navegador.
 
 - [TechEduca](https://github.com/rickjordan20/TechEduca)
 - [Projeto EduTech](https://github.com/rickjordan20/ProjetoEduTech)
+
+---
+
+## Contexto e status do repositório
+
+Manual criado em dezembro de 2026, na reta final da **UC7** da turma 2026.36.8, para os estudantes finalizarem o Projeto EduTech com autonomia — inclusive quem só tinha o celular para estudar. Complementa o repositório `ProjetoEduTech` e a plataforma WEB-Academy. Material concluído e mantido como referência para as próximas turmas.
+
+## Autor
+
+Rickson Jordan — Instrutor de TI e Desenvolvedor de Sistemas, Brasília/DF.
